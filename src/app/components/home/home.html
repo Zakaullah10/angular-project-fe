@@ -1,0 +1,39 @@
+<div >
+  <div class=" flex justify-center items-center mt-10">
+    <div class="w-140">
+      <h1 class="text-3xl text-black font-bold">About me</h1>
+      <p class="mt-2 text-black font-semibold">Lorem ipsum dolor sit, amet
+        consectetur adipisicing elit. Sapiente, nisi repudiandae sequi obcaecati
+        nobis perferendis laboriosam officiis, magnam quasi nemo architecto
+        facere impedit voluptate non corrupti placeat sit autem ab.</p>
+    </div>
+  </div>
+  <div class=" flex justify-center items-center mt-10">
+    <div class="w-140">
+      <h1 class="text-3xl text-black font-bold">My Skills</h1>
+      <div class="grid grid-cols-4">
+
+        <p class="mt-2 text-black font-semibold "
+          *ngFor="let item of items ">{{item.name}}</p>
+      </div>
+    </div>
+  </div>
+  <div class=" flex flex-col gap-20 my-10  justify-center items-center ">
+    <div class="w-[80%] grid grid-cols-3 gap-30 ">
+      <div *ngFor=" let project of projects ">
+        <div class="w-90 p-5 h-115 bg-black bg-[url('/assets/mountains.png')]">
+          <h1 class="text-xl text-white font-bold">
+            Project Title - Here comes the name of the Project
+          </h1>
+          <h1 class="text-base mt-5 text-white ">
+            Here are the Tech’s used
+          </h1>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-center items-center gap-20 ">
+      <button (click)="goToNextRoute('projects')" class="flex cursor-pointer gap-1 items-center justify-center text-center bg-gray-300 py-3 px-5"><i class="fa-solid fa-arrow-right"></i> All Projects</button>
+      <button (click)="goToNextRoute('contact')" class="flex cursor-pointer items-center justify-center text-center gap-1 bg-gray-300 py-3 px-5"><i class="fa-solid fa-arrow-right"></i> Conytact Me</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="p-5">
+    <div class=" flex justify-center items-center mt-10">
+        <div class="w-140">
+            <h1 class="text-3xl text-black font-bold">My Background</h1>
+            <p class="mt-2 text-black font-semibold">Lorem ipsum dolor sit amet,
+                consetetur sadipscing elitr, sed diam nonumy eirmod tempor
+                invidunt ut labore et dolore magna aliquyam erat, sed diam
+                voluptua. At vero eos et accusam et justo duo dolores et ea
+                rebum.
+
+                Stet clita kasd gubergren, no sea takimata sanctus est Lorem
+                ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur
+                sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut
+                labore et dolore magna aliquyam erat, sed diam voluptua.
+
+                At vero eos et accusam et justo duo dolores et ea rebum. Stet
+                clita kasd gubergren, no sea takimata sanctus est Lorem ipsum
+                dolor sit amet. Lorem ipsum dolor sit amet, consetetur
+                sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut
+                labore et dolore magna aliquyam erat, sed diam voluptua. At vero
+                eos et accusam et justo duo dolores et ea rebum. Stet clita kasd
+                gubergren, no sea takimata sanctus est Lorem ipsum dolor sit
+                amet.
+
+                At vero eos et accusam et justo duo dolores et ea rebum. Stet
+                clita kasd gubergren, no sea takimata sanctus est Lorem ipsum
+                dolor sit amet.
+
+                Duis autem vel eum iriure dolor in hendrerit in vulputate velit
+                esse molestie consequat, vel illum dolore eu feugiat nulla</p>
+        </div>
+    </div>
+    <div class=" flex justify-center items-center mt-10">
+        <div class="w-140">
+            <h1 class="text-3xl text-black font-bold">My Hobbies and
+                Interests</h1>
+            <p
+                class="mt-2 text-black font-semibold wrap-break-word whitespace-normal">Lorem
+                ipsum dolor sit amet,
+                consetetur sadipscing elitr, sed diam nonumy eirmod tempor
+                invidunt ut labore et dolore magna aliquyam erat, sed diam
+                voluptua. At vero eos et accusam et justo duo dolores et ea
+                rebum.
+
+                At vero eos et accusam et justo duo dolores et ea rebum. Stet
+                clita kasd gubergren, no sea takimata sanctus est Lorem ipsum
+                dolor sit amet.
+                Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed
+                diam nonumy eirmod tempor invidunt ut labore et dolore magna
+                aliquyam erat, sed diam voluptua. At vero eos et accusam et
+                justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea
+                takimata sanctus est Lorem ipsum dolor sit amet.
+
+                Duis autem vel eum iriure dolor in hendrerit in vulputate velit
+                esse molestie consequat, vel illum dolore eu feugiat nulla</p>
+        </div>
+    </div>
+
+    <div class="flex justify-center items-center mt-10">
+        <button (click)="goToNextRoute('contact')"
+            class="flex cursor-pointer items-center justify-center text-center gap-1 bg-gray-300 py-3 px-5"><i
+                class="fa-solid fa-arrow-right"></i> Conytact Me</button>
+    </div>
+
+    <!-- <form #myForm="ngForm" (ngSubmit)="submitForm(myForm)">
+        <input type="text" name="username" ngModel required>
+        <input type="password" name="password" ngModel>
+        <button type="submit">Submit</button>
+    </form> -->
+    <form [formGroup]="loginForm" (ngSubmit)="submitForm()">
+        <div>
+            <input type="text" formControlName="username"
+                placeholder="Username">
+            <div
+                *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.invalid"
+                style="color:red">
+                <div
+                    *ngIf="loginForm.get('username')?.errors?.['required']">Username
+                    is required</div>
+                <div *ngIf="loginForm.get('username')?.errors?.['minlength']">
+                    Username must be at least 3 characters
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <input type="password" formControlName="password"
+                placeholder="Password">
+            <div
+                *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+                style="color:red">
+                <div
+                    *ngIf="loginForm.get('password')?.errors?.['required']">Password
+                    is required</div>
+            </div>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+</div>

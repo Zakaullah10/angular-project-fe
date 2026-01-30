@@ -1,0 +1,80 @@
+<div class="flex flex-col justify-center items-center h-full">
+  <div class="flex flex-col justify-center items-center w-3xl">
+    <input
+      disabled
+      [(ngModel)]="typedText"
+      id="output"
+      class="mb-4 w-full h-32 px-4 border border-gray-400 rounded-lg py-2"
+    />
+
+    <div class="keyboard bg-gray-900 p-4 rounded-xl inline-block w-full">
+      <!-- ROW 1 -->
+      <div class="flex justify-center gap-1 mb-2">
+        <button
+          *ngFor="let key of firstRow"
+          class="bg-[#444] text-white border-0 m-1 px-3.5 py-3 rounded-md cursor-pointer text-sm hover:bg-[#666]"
+          [ngClass]="{ 'flex-[1.8]': key === 'Backspace' }"
+          (click)="onKeyPress(key)"
+        >
+          {{ key }}
+        </button>
+      </div>
+
+      <!-- ROW 2 -->
+      <div class="flex justify-center gap-1 mb-2">
+        <button
+          *ngFor="let key of secondRow"
+          class="bg-[#444] text-white border-0 m-1 px-3.5 py-3 rounded-md cursor-pointer text-sm hover:bg-[#666]"
+          [ngClass]="{ 'flex-[1.4]': key === 'Tab' }"
+          (click)="onKeyPress(key)"
+        >
+          {{ key }}
+        </button>
+      </div>
+
+      <!-- ROW 3 -->
+      <div class="flex justify-center gap-1">
+        <button
+          *ngFor="let key of thirdRow"
+          class="bg-[#444] text-white border-0 m-1 px-3.5 py-3 rounded-md cursor-pointer text-sm hover:bg-[#666]"
+          [ngClass]="{
+            'flex-[1.8]': key === 'Enter',
+            'flex-[1.6]': key === 'Caps'
+          }"
+          (click)="onKeyPress(key)"
+        >
+          {{ key }}
+        </button>
+      </div>
+
+      <!-- ROW 4 -->
+      <div class="flex justify-center gap-1">
+        <button
+          *ngFor="let key of fourthRow"
+          class="bg-[#444] text-white border-0 m-1 px-3.5 py-3 rounded-md cursor-pointer text-sm hover:bg-[#666]"
+          [ngClass]="{
+            'flex-[1.8]': key === 'Shift',
+            'bg-blue-500 ': key === 'Shift' && isShift
+          }"
+          (click)="key === 'Shift' ? toggleShift() : onKeyPress(key)"
+        >
+          {{ key }}
+        </button>
+      </div>
+
+      <!-- ROW 5 -->
+      <div class="flex justify-center gap-1">
+        <button
+          *ngFor="let key of fifthRow"
+          class="bg-[#444] text-white border-0 m-1 px-3.5 py-3 rounded-md cursor-pointer text-sm hover:bg-[#666]"
+          [ngClass]="{
+            'flex-3': key === 'Space'
+          }"
+          (click)="key === 'Shift' ? toggleShift() : onKeyPress(key)"
+        >
+          {{ key }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

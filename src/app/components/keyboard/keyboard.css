@@ -1,0 +1,40 @@
+.keyboard {
+  width: max-content;
+  background: #222;
+  padding: 15px;
+  border-radius: 10px;
+  width: 100%;
+}
+
+
+/* button {
+  background: #444;
+  color: #fff;
+  border: none;
+  margin: 4px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+} */
+
+button:hover {
+  background: #666;
+}
+
+.space {
+  width: 300px;
+}
+
+.backspace {
+  width: 100px;
+}
+.tab {
+  width: 60px;
+}
+.caps-enter {
+  width: 90px;
+}
+.shift {
+  width: 100px;
+}

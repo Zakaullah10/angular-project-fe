@@ -1,0 +1,13 @@
+<ng-container *ngIf="showLayout">
+  <app-header></app-header>
+
+  <div class="layout">
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+  <app-footer></app-footer>
+</ng-container>
+
+<!-- For login page, just render the router outlet alone -->
+<router-outlet *ngIf="!showLayout"></router-outlet>

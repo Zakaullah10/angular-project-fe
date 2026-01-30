@@ -1,0 +1,9 @@
+.sidebar {
+  width: 220px;
+  background: #f4f4f4;
+  padding: 16px;
+}
+a {
+  display: block;
+  margin-bottom: 8px;
+}

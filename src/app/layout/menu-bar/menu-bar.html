@@ -1,0 +1,42 @@
+<div class="fixed h-full w-full top-0">
+
+    <div
+        class="bg-white flex justify-center relative items-center h-screen">
+        <div class="flex gap-40 items-end">
+            <div class="flex">
+                <div class="mt-5">
+                    <h1 class="rotate-270">MENU</h1>
+                </div>
+
+                <div class="text-5xl flex flex-col gap-5 font-bold">
+                    <h1 class="cursor-pointer"
+                        (click)="goToAbout('home')">HOME</h1>
+                    <h1 class="cursor-pointer"
+                        (click)="goToAbout('projects')">PROJECTS</h1>
+                    <h1 class="cursor-pointer"
+                        (click)="goToAbout('about')">ABOUT</h1>
+                    <h1 class="cursor-pointer"
+                        (click)="goToAbout('contact')">CONTACT</h1>
+                </div>
+            </div>
+            <div class="flex flex-col gap-3">
+                <h1>your_mail@email.com</h1>
+                <h1>+123 456 7890</h1>
+                <div class="flex gap-3">
+                    <i class="fa-brands fa-instagram w-4 h-4"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                </div>
+            </div>
+        </div>
+        <div class="absolute top-10 right-20 cursor-pointer">
+            <i (click)="close()" class="fa-solid fa-xmark"></i>
+        </div>
+        <div
+        (click)="logout()"
+            class="absolute flex items-center bottom-10 right-20 gap-2 hover:text-red-500 cursor-pointer">
+            <i
+                class="fa-solid fa-arrow-right-from-bracket text-2xl rotate-180"></i>
+            <h1 class="text-2xl font-semibold">Logout</h1>
+        </div>
+    </div>
+</div>
